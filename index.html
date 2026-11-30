@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Neon Snake – A modern arcade snake game with neon aesthetics." />
+  <title>NEON SNAKE</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== BACKGROUND PARTICLES ===== -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div class="game-wrapper" id="gameWrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="game-header">
+      <div class="logo">
+        <span class="logo-neon">NEON</span>
+        <span class="logo-snake">SNAKE</span>
+      </div>
+      <div class="header-controls">
+        <button class="btn-icon" id="muteBtn" title="Mute/Unmute">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== SCORE PANEL ===== -->
+    <div class="score-panel">
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span class="score-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="score-box highlight">
+        <span class="score-label">BEST</span>
+        <span class="score-value" id="bestDisplay">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">LEVEL</span>
+        <span class="score-value" id="levelDisplay">1</span>
+      </div>
+    </div>
+
+    <!-- ===== CANVAS CONTAINER ===== -->
+    <div class="canvas-container" id="canvasContainer">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- OVERLAY SCREENS -->
+
+      <!-- Start Screen -->
+      <div class="overlay" id="startScreen">
+        <div class="overlay-content">
+          <div class="overlay-logo">
+            <span class="glow-text">NEON SNAKE</span>
+          </div>
+          <p class="overlay-subtitle">The Classic Arcade Experience</p>
+
+          <!-- Difficulty Selector -->
+          <div class="difficulty-selector">
+            <span class="diff-label">DIFFICULTY</span>
+            <div class="diff-buttons">
+              <button class="diff-btn" data-difficulty="easy">EASY</button>
+              <button class="diff-btn active" data-difficulty="medium">MEDIUM</button>
+              <button class="diff-btn" data-difficulty="hard">HARD</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="startBtn">▶ START GAME</button>
+
+          <div class="controls-hint">
+            <p>🎮 Arrow Keys / WASD &nbsp;|&nbsp; Space to Pause</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Screen -->
+      <div class="overlay" id="countdownScreen" style="display:none">
+        <div class="overlay-content">
+          <div class="countdown-number" id="countdownNum">3</div>
+          <p class="countdown-label">GET READY!</p>
+        </div>
+      </div>
+
+      <!-- Pause Screen -->
+      <div class="overlay" id="pauseScreen" style="display:none">
+        <div class="overlay-content">
+          <h2 class="overlay-title">PAUSED</h2>
+          <div class="pause-score-info">
+            <span>Score: <strong id="pauseScore">0</strong></span>
+          </div>
+          <button class="btn-primary" id="resumeBtn">▶ RESUME</button>
+          <button class="btn-secondary" id="pauseRestartBtn">↺ RESTART</button>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div class="overlay" id="gameOverScreen" style="display:none">
+        <div class="overlay-content">
+          <h2 class="overlay-title game-over-title">GAME OVER</h2>
+          <div class="result-panel">
+            <div class="result-row">
+              <span class="result-label">SCORE</span>
+              <span class="result-value" id="finalScore">0</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">BEST</span>
+              <span class="result-value neon" id="finalBest">0</span>
+            </div>
+            <div class="result-row" id="newRecordRow" style="display:none">
+              <span class="new-record">🏆 NEW RECORD!</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="restartBtn">↺ PLAY AGAIN</button>
+          <button class="btn-secondary" id="backToMenuBtn">⌂ MAIN MENU</button>
+        </div>
+      </div>
+
+    </div><!-- /canvas-container -->
+
+    <!-- ===== GAME ACTION BUTTONS ===== -->
+    <div class="action-bar" id="actionBar" style="display:none">
+      <button class="btn-action" id="pauseBtn">⏸ PAUSE</button>
+      <button class="btn-action danger" id="inGameRestartBtn">↺ RESTART</button>
+    </div>
+
+    <!-- ===== MOBILE D-PAD ===== -->
+    <div class="dpad-container" id="dpadContainer" style="display:none">
+      <div class="dpad">
+        <button class="dpad-btn dpad-up"   id="dUp"    aria-label="Up">▲</button>
+        <div class="dpad-middle-row">
+          <button class="dpad-btn dpad-left"  id="dLeft"  aria-label="Left">◀</button>
+          <div class="dpad-center"></div>
+          <button class="dpad-btn dpad-right" id="dRight" aria-label="Right">▶</button>
+        </div>
+        <button class="dpad-btn dpad-down"  id="dDown"  aria-label="Down">▼</button>
+      </div>
+    </div>
+
+  </div><!-- /game-wrapper -->
+
+  <script src="js/script.js"></script>
+</body>
+</html>
